@@ -1,0 +1,42 @@
+local Rayfield = loadstring(game:HttpGet("https://sirius.menu/rayfield"))()
+
+local Window = Rayfield:CreateWindow({
+    Name = "Simple GUI",
+    LoadingTitle = "Loading...",
+    LoadingSubtitle = "By You",
+})
+
+local Tab = Window:CreateTab("Main", 4483362458)
+
+local Enabled = false
+
+task.spawn(function()
+    while true do
+        if Enabled then
+            local args = {
+                {
+                    {
+                        button_path = "BackpackGui.Backpack.Hotbar.1",
+                        button_name = "1"
+                    }
+                }
+            }
+
+            game:GetService("ReplicatedStorage")
+                :WaitForChild("BloxbizRemotes")
+                :WaitForChild("OnSendGuiImpressions")
+                :FireServer(unpack(args))
+        end
+
+        task.wait(0.1) -- ปรับความเร็วได้
+    end
+end)
+
+Tab:CreateToggle({
+    Name = "Auto Fire Remote",
+    CurrentValue = false,
+    Flag = "AutoFire",
+    Callback = function(Value)
+        Enabled = Value
+    end,
+})
